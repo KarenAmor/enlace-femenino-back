@@ -1,0 +1,27 @@
+version: '3.5'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+
+    volumes:
+      - ..:/workspace:cached
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity
+
+    network_mode: service:db
+ 
+  db:
+    image: circleci/postgres:bullseye
+    restart: unless-stopped
+    shm_size: '1g'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ms-db
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"

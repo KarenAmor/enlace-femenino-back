@@ -1,0 +1,53 @@
+{
+	"name": "Node & Postgres",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "app",
+	"workspaceFolder": "/workspace",
+	//"postCreateCommand": "set PGPASSWORD=postgres && pg_restore -h localhost -p 5432 -U postgres -d superadmin_test --schema=public .devcontainer/superadmin-co-dev-db-20231117.dump",
+	"postStartCommand": "npm install",
+	"shutdownAction": "stopCompose",	
+
+	"customizations": {
+		"vscode": {
+			"settings": { 
+				"sonarlint.connectedMode.project": {
+					"connectionId": "ingeomega",
+					"projectKey": "boilerplate-ms-nestjs"
+				},
+				"sonarlint.pathToNodeExecutable": "/usr/bin/node",
+				"sqltools.connections": [
+					{
+						"previewLimit": 50,
+						"server": "localhost",
+						"port": 5432,
+						"driver": "PostgreSQL",
+						"name": "ms-db",
+						"database": "ms-db",
+						"username": "postgres",
+						"password": "postgres"
+					}
+				]
+			},
+
+			"extensions": [
+				"mikestead.dotenv",
+				"yzhang.markdown-all-in-one",
+				"sonarsource.sonarlint-vscode",
+				"mtxr.sqltools",
+				"mtxr.sqltools-driver-pg",
+				"ms-azuretools.vscode-docker",
+				"github.copilot",
+				"ms-azure-devops.azure-pipelines",
+				"dbaeumer.vscode-eslint",
+				"ms-vsliveshare.vsliveshare",
+				"esbenp.prettier-vscode",
+				"prisma.prisma"
+			]
+		}
+	},
+
+	"hostRequirements": {
+		"cpus": 2,
+		"memory": "8gb"
+	}
+}

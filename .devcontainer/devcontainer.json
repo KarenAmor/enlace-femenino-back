@@ -11,8 +11,8 @@
 		"vscode": {
 			"settings": { 
 				"sonarlint.connectedMode.project": {
-					"connectionId": "ingeomega",
-					"projectKey": "boilerplate-ms-nestjs"
+					"connectionId": "enlace-femenino",
+					"projectKey": "enlace-femenino-ms-nestjs"
 				},
 				"sonarlint.pathToNodeExecutable": "/usr/bin/node",
 				"sqltools.connections": [
